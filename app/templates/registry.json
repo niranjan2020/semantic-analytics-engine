@@ -1,0 +1,71 @@
+[
+  {
+    "template_id": "top_products",
+    "template_name": "Top Products Performance",
+    "description": "Returns best-selling products ranked by a specified metric, optionally filtered by dimensions.",
+    "business_purpose": "Analyze product performance and identify top drivers of sales or volume.",
+    "sample_queries": [
+      "Top products",
+      "Best selling items in Bangalore",
+      "Most popular products last quarter",
+      "Highest revenue products",
+      "Products driving sales"
+    ],
+    "supported_metrics": [
+      "revenue",
+      "quantity",
+      "order_count"
+    ],
+    "supported_dimensions": [
+      "city",
+      "state",
+      "category",
+      "brand",
+      "period"
+    ],
+    "sql_template": "SELECT p.product_name, p.category, p.brand, {metric_clause} AS metric_value FROM dbo.products p JOIN dbo.order_items oi ON p.product_id = oi.product_id JOIN dbo.orders o ON oi.order_id = o.order_id JOIN dbo.customers c ON o.customer_id = c.customer_id {where_clause} GROUP BY p.product_name, p.category, p.brand ORDER BY metric_value DESC LIMIT 10"
+  },
+  {
+    "template_id": "revenue_by_dimension",
+    "template_name": "Revenue by Dimension",
+    "description": "Aggregates revenue across a specific dimension such as city, category, or brand.",
+    "business_purpose": "Understand the distribution of revenue across different business segments.",
+    "sample_queries": [
+      "Revenue by city",
+      "Sales by category",
+      "Total revenue by brand"
+    ],
+    "supported_metrics": [
+      "revenue",
+      "quantity"
+    ],
+    "supported_dimensions": [
+      "city",
+      "category",
+      "brand"
+    ],
+    "sql_template": "SELECT {dimension_clause} AS dimension_value, {metric_clause} AS metric_value FROM dbo.orders o JOIN dbo.order_items oi ON o.order_id = oi.order_id JOIN dbo.products p ON oi.product_id = p.product_id JOIN dbo.customers c ON o.customer_id = c.customer_id GROUP BY {dimension_clause} ORDER BY metric_value DESC"
+  },
+  {
+    "template_id": "customer_overview",
+    "template_name": "Customer Overview",
+    "description": "Provides metrics related to customers such as count or total spend, optionally filtered.",
+    "business_purpose": "Analyze customer acquisition and behavior.",
+    "sample_queries": [
+      "Top customers",
+      "New customers this quarter",
+      "Customers by city"
+    ],
+    "supported_metrics": [
+      "customer_count",
+      "revenue",
+      "average_order_value"
+    ],
+    "supported_dimensions": [
+      "city",
+      "state",
+      "period"
+    ],
+    "sql_template": "SELECT c.customer_name, c.city, c.state, c.join_date, {metric_clause} AS metric_value FROM dbo.customers c LEFT JOIN dbo.orders o ON c.customer_id = o.customer_id {where_clause} GROUP BY c.customer_id, c.customer_name, c.city, c.state, c.join_date ORDER BY metric_value DESC LIMIT 20"
+  }
+]

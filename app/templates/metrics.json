@@ -1,0 +1,7 @@
+{
+  "revenue": "SUM(oi.quantity * oi.unit_price)",
+  "quantity": "SUM(oi.quantity)",
+  "order_count": "COUNT(DISTINCT o.order_id)",
+  "customer_count": "COUNT(DISTINCT c.customer_id)",
+  "average_order_value": "AVG(o.total_amount)"
+}
